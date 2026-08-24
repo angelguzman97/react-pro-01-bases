@@ -1,6 +1,7 @@
 import { useReducer } from "react";
 import type { CounterState } from "./interfaces/interfaces";
 import { counterReducer } from "./state/counterReducer";
+import * as actions from "./actions/actions";
 
 const INITIAL_STATE: CounterState = {
     counter: 0,
@@ -15,13 +16,15 @@ export const CounterReducerComponent = () => {
     // const [state, dispatch] = useReducer(counterRducer, INITIAL_STATE);
     const [counterState, dispatch] = useReducer(counterReducer, INITIAL_STATE);
 
-    const increaseBy = (value: number) => {
-        dispatch({ type: 'increaseBy', payload: { value } })
-    }
-
     const handleReset = () => {
-        dispatch({ type: "reset" })
-    }
+        dispatch(actions.doReset());
+    };
+
+    const increaseBy = (value: number) => {
+        dispatch(actions.doIncreaseBy(value));
+    };
+
+
     return (
         <>
             <h1>Counter Reducer Segmentado:</h1>
